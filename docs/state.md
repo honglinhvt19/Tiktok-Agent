@@ -2,7 +2,7 @@
 
 - **Current Phase:** `coding`
 - **Active Git Branch:** `main`
-- **Current Task:** `T01` — Implement Core DB engine, `APIError` envelope, request-ID logging, and `/api/v1/health`
+- **Current Task:** `T02` — Implement `audit_ledger` (`audit_logs`), `auth_context` (`actors`, RBAC) & `core.seed` + migration `0001`
 
 ## Done
 - [x] Initialized `.agents/` rules, skills, and `docs/` structure
@@ -11,12 +11,13 @@
 - [x] Approved & locked minimal tech stack, acyclic module boundaries, conventions & CLI commands in `docs/stack.md`
 - [x] Scaffolded `src/tikplus/` packages, `tests/`, `migrations/`, `fixtures/`, `outbox/`, `.env.example`, `pyproject.toml`, `docker-compose.yml`, `alembic.ini`
 - [x] Broke down MVP v1 into 12 single-session vertical tasks & 4 checkpoints in `tasks/plan.md`
+- [x] **T01 (S):** Implemented `core.db` (`Base`, engine/sessionmaker, `get_db`), `core.errors` (`APIError` + validation/HTTP/500 handlers), `core.logging` (`RequestIdMiddleware` + JSON formatter), `/api/v1/health`, and `tests/unit/test_core_errors.py` (19 passed, `ruff` & `mypy` clean)
 
 ## Next Step / Task Backlog
 *(Full acceptance criteria, files, and verification commands live in `tasks/plan.md`.)*
 
 ### Phase 1: Foundation
-- [ ] **T01 (S):** Core DB session/Base, `APIError` handler, request-ID JSON logging & `/api/v1/health` (Deps: None)
+- [x] **T01 (S):** Core DB session/Base, `APIError` handler, request-ID JSON logging & `/api/v1/health` (Deps: None)
 - [ ] **T02 (M):** `audit_ledger` (`audit_logs`), `auth_context` (`actors`, `X-Actor-Id`/`Token` RBAC) & `core.seed` + migration `0001` (Deps: T01)
 - [ ] **T03 (S):** Atomic HTTP `Idempotency-Key` guard (`idempotency_records`, migration `0002`) & camelCase DTO/pagination base (Deps: T02)
 - [ ] **Checkpoint 1:** Postgres up, `alembic upgrade head`, seed & Phase 1 tests pass
