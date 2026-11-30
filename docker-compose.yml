@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: tikplus-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tikplus}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tikplus}
+      POSTGRES_DB: ${POSTGRES_DB:-tikplus}
+    ports:
+      - "5432:5432"
+    volumes:
+      - tikplus_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-tikplus} -d ${POSTGRES_DB:-tikplus}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  tikplus_pgdata:
